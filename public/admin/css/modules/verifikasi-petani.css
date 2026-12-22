@@ -1,0 +1,151 @@
+/* SiPeron — Modul Verifikasi Petani */
+.ver-page {
+    --ver-surface: #FFFFFF;
+    --ver-surface-soft: #F8F9FD;
+    --ver-border: #E5E7F2;
+    --ver-text: #0F1535;
+    --ver-muted: #646B8A;
+    --ver-indigo: #5B46E8;
+    --ver-ok: #0F766E;
+    --ver-ok-bg: #ECFDF5;
+    --ver-warn: #B45309;
+    --ver-warn-bg: #FFFBEB;
+    --ver-danger: #B42318;
+    --ver-danger-bg: #FEF3F2;
+
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--ver-text);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+html[data-theme="dark"] .ver-page {
+    --ver-surface: #111633;
+    --ver-surface-soft: #171E44;
+    --ver-border: #252C56;
+    --ver-text: #F4F6FF;
+    --ver-muted: #9BA3CE;
+    --ver-ok-bg: rgba(16, 185, 129, 0.16);
+    --ver-warn-bg: rgba(245, 158, 11, 0.16);
+    --ver-danger-bg: rgba(239, 68, 68, 0.16);
+}
+
+.ver-hero {
+    background: linear-gradient(115deg, #16113D 0%, #4338CA 55%, #92400E 100%);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 26px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.ver-hero__title { margin: 8px 0 6px; font-size: 28px; font-weight: 800; }
+.ver-hero__desc { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.86); }
+
+.ver-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: start; }
+
+.ver-card {
+    background: var(--ver-surface);
+    border: 1px solid var(--ver-border);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 24px rgba(15, 21, 53, 0.06);
+}
+
+.ver-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.ver-chip-btn {
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--ver-border);
+    background: var(--ver-surface);
+    color: var(--ver-muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ver-chip-btn.is-active { background: var(--ver-indigo); border-color: var(--ver-indigo); color: #FFFFFF; }
+
+.ver-queue { display: flex; flex-direction: column; gap: 12px; }
+
+.ver-item {
+    border: 1px solid var(--ver-border);
+    border-radius: 15px;
+    padding: 15px 16px;
+    background: var(--ver-surface-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.ver-item.is-selected { border-color: var(--ver-indigo); box-shadow: 0 0 0 2px rgba(91, 70, 232, 0.16); }
+
+.ver-pill { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.ver-pill--menunggu { background: var(--ver-warn-bg); color: var(--ver-warn); }
+.ver-pill--disetujui { background: var(--ver-ok-bg); color: var(--ver-ok); }
+.ver-pill--ditolak { background: var(--ver-danger-bg); color: var(--ver-danger); }
+
+.ver-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--ver-border);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ver-btn {
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ver-btn--ok { background: var(--ver-ok); color: #FFFFFF; }
+.ver-btn--no { background: var(--ver-danger); color: #FFFFFF; }
+.ver-btn--outline { background: var(--ver-surface); color: var(--ver-text); border-color: var(--ver-border); }
+
+.ver-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1350;
+    background: rgba(11, 16, 48, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.ver-modal-backdrop.is-open { display: flex; }
+
+.ver-modal {
+    width: 100%;
+    max-width: 460px;
+    background: var(--ver-surface, #FFFFFF);
+    color: var(--ver-text, #0F1535);
+    border: 1px solid var(--ver-border, #E5E7F2);
+    border-radius: 22px;
+    padding: 22px;
+}
+
+html[data-theme="dark"] .ver-modal {
+    background: #111633;
+    color: #F4F6FF;
+    border-color: #252C56;
+}
+
+.ver-toast-wrap { position: fixed; top: 20px; right: 20px; z-index: 1650; display: flex; flex-direction: column; gap: 8px; }
+.ver-toast { background: #0B1030; color: #FFFFFF; padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+
+@media (max-width: 1024px) { .ver-grid { grid-template-columns: 1fr; } }

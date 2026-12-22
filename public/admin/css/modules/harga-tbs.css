@@ -1,0 +1,969 @@
+/* ==========================================================================
+ * SiPeron — Stylesheet Modul Harga TBS Harian (Admin)
+ * File      : public/admin/css/modules/harga-tbs.css
+ * Nota      : Kemaskini visual sahaja; mengekalkan semua kelas & JS sedia ada.
+ * ========================================================================== */
+
+.tbs-page {
+    --navy-950: #0B1030;
+    --navy-800: #171447;
+    --navy-700: #151C4A;
+    --navy-600: #2D266E;
+    --indigo-600: #5B46E8;
+    --indigo-800: #3730A3;
+    --indigo-50: #EEF0FF;
+    --bg: #F3F4FA;
+    --surface: #FFFFFF;
+    --border: #E5E7F2;
+    --text: #0F1535;
+    --muted: #646B8A;
+    --gold: #FACC15;
+    --danger: #B42318;
+    --danger-bg: #FEF3F2;
+
+    --radius-card: 18px;
+    --radius-hero: 22px;
+    --radius-modal: 26px;
+    --radius-control: 11px;
+    --radius-chip: 99px;
+
+    --shadow-card: 0 6px 20px rgba(15, 21, 53, 0.05);
+    --shadow-modal: 0 30px 80px rgba(11, 16, 48, 0.5);
+    --shadow-btn-primary: 0 6px 16px rgba(91, 70, 232, 0.28);
+    --shadow-nav-active: 0 8px 20px rgba(91, 70, 232, 0.35);
+
+    --ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px 28px;
+    background: var(--bg);
+    min-height: calc(100vh - 72px);
+}
+
+/* --- Animasi Keyframes --- */
+@keyframes tbsFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tbsDrawLine {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes tbsFadeArea {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes tbsPopDot {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes tbsModalIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tbsShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+}
+
+@keyframes tbsChipPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+@keyframes tbsRowNew {
+    0% { background-color: var(--indigo-50); }
+    100% { background-color: transparent; }
+}
+
+@keyframes tbsToastIn {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes tbsToastProgress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@keyframes tbsSpin {
+    to { transform: rotate(360deg); }
+}
+
+.tbs-stagger {
+    opacity: 0;
+    animation: tbsFadeUp 500ms var(--ease-out) forwards;
+}
+.tbs-stagger:nth-child(2) { animation-delay: 70ms; }
+.tbs-stagger:nth-child(3) { animation-delay: 140ms; }
+.tbs-stagger:nth-child(4) { animation-delay: 210ms; }
+
+.tbs-page :is(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid var(--indigo-600);
+    outline-offset: 2px;
+}
+
+/* --- Hero Banner --- */
+.tbs-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #16113D 0%, #2C1E78 52%, #1D356B 100%);
+    color: var(--surface);
+    border-radius: var(--radius-hero);
+    padding: 28px 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 14px 32px rgba(22, 17, 61, 0.18);
+}
+
+.tbs-hero::after {
+    content: "";
+    position: absolute;
+    top: -110px;
+    right: -80px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+}
+
+.tbs-hero__content {
+    position: relative;
+    z-index: 1;
+}
+
+.tbs-hero__kicker {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: var(--radius-chip);
+    background: rgba(255, 255, 255, 0.14);
+    color: #E5E7FF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tbs-hero__title {
+    margin: 12px 0 6px;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--surface);
+}
+
+.tbs-hero__desc {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.tbs-hero__price-box {
+    position: relative;
+    z-index: 1;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.tbs-hero__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 4px;
+}
+
+.tbs-hero__price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.tbs-hero__price {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+}
+
+.tbs-hero__unit {
+    font-size: 16px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.tbs-hero__actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* --- 4 Kad Statistik Berwarna --- */
+.tbs-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.tbs-stats-grid .tbs-card {
+    border: none;
+    color: var(--surface);
+    padding: 20px 22px;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(15, 21, 53, 0.1);
+}
+
+.tbs-stats-grid .tbs-card:nth-child(1) {
+    background: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%);
+}
+
+.tbs-stats-grid .tbs-card:nth-child(2) {
+    background: linear-gradient(135deg, #0D9488 0%, #34D399 100%);
+}
+
+.tbs-stats-grid .tbs-card:nth-child(3) {
+    background: linear-gradient(135deg, #D97706 0%, #FBBF24 100%);
+}
+
+.tbs-stats-grid .tbs-card:nth-child(4) {
+    background: linear-gradient(135deg, #2563EB 0%, #6366F1 100%);
+}
+
+.tbs-stats-grid .tbs-stat__label {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tbs-stats-grid .tbs-stat__value {
+    color: var(--surface);
+    margin: 8px 0 12px;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.tbs-stats-grid .tbs-chip {
+    background: rgba(255, 255, 255, 0.22);
+    color: var(--surface);
+    border-color: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+}
+
+/* --- Kad Umum --- */
+.tbs-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.tbs-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(15, 21, 53, 0.08);
+}
+
+.tbs-stat__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.tbs-stat__value {
+    margin: 8px 0 10px;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- Chip & Badge --- */
+.tbs-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: var(--radius-chip);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 200ms var(--ease-out), background-color 150ms ease;
+}
+
+.tbs-chip:active {
+    animation: tbsChipPulse 200ms var(--ease-out);
+}
+
+.tbs-chip--navy {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--surface);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.tbs-chip--indigo-solid {
+    background: var(--indigo-600);
+    color: var(--surface);
+}
+
+.tbs-chip--indigo-soft {
+    background: var(--indigo-50);
+    color: var(--indigo-800);
+}
+
+.tbs-chip--danger-soft {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.tbs-chip--neutral {
+    background: #F1F2F8;
+    color: var(--muted);
+}
+
+/* --- Baris Grafik & Aktivitas --- */
+.tbs-mid-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 18px;
+}
+
+.tbs-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.tbs-card__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.tbs-chart-svg {
+    width: 100%;
+    height: 225px;
+    display: block;
+}
+
+.tbs-chart-line {
+    fill: none;
+    stroke: #6D5CE7;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: tbsDrawLine 1200ms var(--ease-out) forwards;
+}
+
+.tbs-chart-area {
+    fill: rgba(109, 92, 231, 0.18);
+    opacity: 0;
+    animation: tbsFadeArea 500ms var(--ease-out) 1050ms forwards;
+}
+
+.tbs-chart-dot {
+    fill: #6D5CE7;
+    stroke: var(--surface);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tbsPopDot 350ms var(--ease-out) 1150ms both;
+}
+
+.tbs-activity-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tbs-activity-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #FAFBFD;
+}
+
+.tbs-activity-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--indigo-50);
+    color: var(--indigo-800);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tbs-activity-text {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.tbs-activity-time {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* --- Toolbar & Tabel Riwayat --- */
+.tbs-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tbs-input,
+.tbs-select,
+.tbs-textarea {
+    min-height: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    padding: 8px 13px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    box-sizing: border-box;
+}
+
+.tbs-input--search {
+    width: 210px;
+}
+
+.tbs-textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 68px;
+}
+
+.tbs-input-group {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    overflow: hidden;
+    background: var(--surface);
+    min-height: 44px;
+}
+
+.tbs-input-group__prefix {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 14px;
+    background: #F4F5FB;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 14px;
+    border-right: 1px solid var(--border);
+}
+
+.tbs-input-group__field {
+    flex: 1;
+    border: none;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: transparent;
+    min-width: 0;
+}
+
+.tbs-input-group__field:focus {
+    outline: none;
+}
+
+.tbs-input-group:focus-within,
+.tbs-input:focus,
+.tbs-select:focus,
+.tbs-textarea:focus {
+    border-color: var(--indigo-600);
+    box-shadow: 0 0 0 3px rgba(91, 70, 232, 0.16);
+    outline: none;
+}
+
+.tbs-input.is-invalid,
+.tbs-input-group.is-invalid {
+    border: 1.5px solid var(--danger);
+    background: var(--danger-bg);
+}
+
+.tbs-field-error {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--danger);
+}
+
+.tbs-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tbs-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    min-width: 780px;
+}
+
+.tbs-table th {
+    background: #F8F9FD;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tbs-table td {
+    padding: 14px;
+    border-bottom: 1px solid #EEF0F8;
+    font-size: 13px;
+    vertical-align: middle;
+    word-wrap: break-word;
+}
+
+.tbs-table tbody tr {
+    transition: background-color 150ms ease, opacity 300ms ease, transform 300ms ease;
+}
+
+.tbs-table tbody tr:hover {
+    background: #F8F9FD;
+}
+
+.tbs-table tbody tr.is-new {
+    animation: tbsRowNew 1500ms var(--ease-out);
+}
+
+.tbs-table tbody tr.is-removing {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+.tbs-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* --- Tombol --- */
+.tbs-btn {
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: var(--radius-control);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: transform 150ms var(--ease-out), box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.tbs-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.tbs-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.tbs-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.tbs-btn--primary {
+    background: var(--indigo-600);
+    color: var(--surface);
+    box-shadow: var(--shadow-btn-primary);
+}
+
+.tbs-btn--outline {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.tbs-btn--danger {
+    background: var(--danger);
+    color: var(--surface);
+}
+
+.tbs-btn--sm {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+    border-radius: 10px;
+}
+
+.tbs-btn--edit-soft {
+    background: var(--indigo-50);
+    color: var(--indigo-800);
+}
+
+.tbs-btn--delete-soft {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.tbs-spinner {
+    width: 15px;
+    height: 15px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: tbsSpin 700ms linear infinite;
+}
+
+/* --- Footer Tabel & Paginasi --- */
+.tbs-table-footer {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.tbs-pagination {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.tbs-pagination a,
+.tbs-pagination span {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 9px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tbs-pagination .is-active {
+    background: var(--indigo-600);
+    border-color: var(--indigo-600);
+    color: var(--surface);
+}
+
+/* --- Modal --- */
+.tbs-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(11, 16, 48, 0.62);
+    backdrop-filter: blur(0);
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    transition: opacity 250ms var(--ease-out), backdrop-filter 250ms var(--ease-out), visibility 250ms;
+}
+
+.tbs-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    backdrop-filter: blur(2px);
+}
+
+.tbs-modal-backdrop--hapus.is-open {
+    align-items: flex-end;
+    padding-bottom: 48px;
+}
+
+.tbs-modal {
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: var(--radius-modal);
+    padding: 30px;
+    box-shadow: var(--shadow-modal);
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+.tbs-modal--sm {
+    max-width: 460px;
+}
+
+.tbs-modal-backdrop.is-open .tbs-modal {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: tbsModalIn 300ms var(--ease-out) forwards;
+}
+
+.tbs-modal.is-shake {
+    animation: tbsShake 400ms var(--ease-out);
+}
+
+.tbs-modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.tbs-modal__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.tbs-modal__subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.tbs-modal__close {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.tbs-field {
+    margin-bottom: 16px;
+}
+
+.tbs-modal-backdrop.is-open .tbs-field {
+    animation: tbsFadeUp 300ms var(--ease-out) both;
+}
+
+.tbs-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.tbs-presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.tbs-estimate-box {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.tbs-estimate-box__label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.tbs-estimate-box__value {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.tbs-estimate-box__value.is-positive {
+    color: var(--indigo-600);
+}
+
+.tbs-estimate-box__value.is-negative {
+    color: var(--danger);
+}
+
+.tbs-warn-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--danger-bg);
+    color: var(--danger);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.tbs-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+/* --- Toast --- */
+.tbs-toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 380px;
+}
+
+.tbs-toast {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy-950);
+    color: var(--surface);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-modal);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    animation: tbsToastIn 300ms var(--ease-out) forwards;
+}
+
+.tbs-toast__bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--indigo-600);
+    transform-origin: left;
+    animation: tbsToastProgress 4000ms linear forwards;
+}
+
+/* --- Responsif --- */
+@media (max-width: 1199px) {
+    .tbs-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tbs-mid-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .tbs-page {
+        padding: 16px;
+    }
+    .tbs-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+    .tbs-hero__price-box {
+        text-align: left;
+    }
+    .tbs-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .tbs-estimate-box {
+        grid-template-columns: 1fr;
+    }
+    .tbs-modal {
+        width: calc(100% - 24px);
+        margin: 12px;
+        padding: 20px;
+    }
+    .tbs-modal__footer {
+        flex-direction: column-reverse;
+    }
+    .tbs-modal__footer .tbs-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tbs-page *,
+    .tbs-page *::before,
+    .tbs-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .tbs-stagger,
+    .tbs-chart-area,
+    .tbs-modal,
+    .tbs-field {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .tbs-chart-line {
+        stroke-dashoffset: 0 !important;
+    }
+}

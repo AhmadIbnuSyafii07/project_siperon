@@ -1,28 +1,59 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HargaTbsController;
+use App\Http\Controllers\Admin\LaporanController;
+use App\Http\Controllers\Admin\PetaniController;
+use App\Http\Controllers\Admin\VerifikasiPetaniController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+});
 
-Route::get('/', fn () => redirect()->route('admin.dashboard'));
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+Route::get('/', function () {
+    if (! auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    return match (auth()->user()->role) {
+        'admin' => redirect()->route('admin.dashboard'),
+        default => redirect()->route('admin.dashboard'),
+    };
+})->name('home');
 
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-        Route::view('/petani', 'admin.dashboard')->name('petani.index');
-        Route::view('/verifikasi-petani', 'admin.dashboard')->name('verifikasi.index');
-        Route::view('/operator', 'admin.dashboard')->name('operator.index');
-        Route::view('/harga-tbs', 'admin.dashboard')->name('harga.index');
-        Route::view('/kebijakan-pinjaman', 'admin.dashboard')->name('kebijakan.index');
-        Route::view('/persetujuan-pinjaman', 'admin.dashboard')->name('pinjaman.index');
-        Route::view('/pengumuman', 'admin.dashboard')->name('pengumuman.index');
-        Route::view('/laporan', 'admin.dashboard')->name('laporan.index');
-        Route::view('/log-aktivitas', 'admin.dashboard')->name('log.index');
-        Route::view('/konfigurasi', 'admin.dashboard')->name('konfigurasi.index');
+
+        // Modul Harga TBS (CRUD aktif)
+        Route::get('/harga-tbs', [HargaTbsController::class, 'index'])->name('harga-tbs.index');
+        Route::get('/harga-tbs/export', [HargaTbsController::class, 'export'])->name('harga-tbs.export');
+        Route::post('/harga-tbs', [HargaTbsController::class, 'store'])->name('harga-tbs.store');
+        Route::put('/harga-tbs/{hargaTbs}', [HargaTbsController::class, 'update'])->name('harga-tbs.update');
+        Route::delete('/harga-tbs/{hargaTbs}', [HargaTbsController::class, 'destroy'])->name('harga-tbs.destroy');
+
+        // Modul Laporan
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/laporan/export', [LaporanController::class, 'export'])->name('laporan.export');
+        Route::get('/laporan/cetak', [LaporanController::class, 'print'])->name('laporan.print');
+
+        // Rute modul lain diarahkan dulu ke DashboardController agar $summary selalu ada
+        Route::get('/petani', [PetaniController::class, 'index'])->name('petani.index');
+        Route::get('/verifikasi-petani', [VerifikasiPetaniController::class, 'index'])->name('verifikasi-petani.index');
+        Route::get('/operator', [DashboardController::class, 'index'])->name('operator.index');
+        Route::get('/kebijakan-pinjaman', [DashboardController::class, 'index'])->name('kebijakan.index');
+        Route::get('/persetujuan-pinjaman', [DashboardController::class, 'index'])->name('pinjaman.index');
+        Route::get('/pengumuman', [DashboardController::class, 'index'])->name('pengumuman.index');
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/log-aktivitas', [DashboardController::class, 'index'])->name('log.index');
+        Route::get('/konfigurasi', [DashboardController::class, 'index'])->name('konfigurasi.index');
     });
