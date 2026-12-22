@@ -1,0 +1,11 @@
+.cfg-page { --cfg-surface: #FFFFFF; --cfg-border: #E5E7F2; --cfg-text: #0F1535; --cfg-muted: #646B8A; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--cfg-text); display: flex; flex-direction: column; gap: 18px; }
+html[data-theme="dark"] .cfg-page { --cfg-surface: #111633; --cfg-border: #252C56; --cfg-text: #F4F6FF; --cfg-muted: #9BA3CE; }
+.cfg-hero { background: linear-gradient(120deg, #064E3B 0%, #0F766E 55%, #1E293B 100%); color: #fff; border-radius: 22px; padding: 26px 30px; }
+.cfg-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
+.cfg-card { background: var(--cfg-surface); border: 1px solid var(--cfg-border); border-radius: 18px; padding: 20px; }
+.cfg-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--cfg-border); }
+.cfg-pre { margin: 0; padding: 14px; border-radius: 14px; background: #0B1030; color: #A5F3FC; font-size: 12px; overflow-x: auto; }
+.cfg-btn { min-height: 38px; padding: 0 15px; border-radius: 10px; border: 1px solid var(--cfg-border); background: #0F766E; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+.cfg-toast-wrap { position: fixed; top: 20px; right: 20px; z-index: 1700; }
+.cfg-toast { background: #0B1030; color: #fff; padding: 11px 15px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+@media (max-width: 960px) { .cfg-grid { grid-template-columns: 1fr; } }

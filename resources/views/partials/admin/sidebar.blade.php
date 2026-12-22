@@ -8,7 +8,7 @@
         ['group' => 'Petani', 'label' => 'Verifikasi Petani', 'route' => 'admin.verifikasi-petani.index', 'pattern' => 'admin.verifikasi-petani.*'],
 
         ['group' => 'Pinjaman', 'label' => 'Persetujuan Pinjaman', 'route' => 'admin.pinjaman.index', 'pattern' => 'admin.pinjaman.*'],
-        ['group' => 'Pinjaman', 'label' => 'Kebijakan Pinjaman', 'route' => 'admin.kebijakan.index', 'pattern' => 'admin.kebijakan.*'],
+        ['group' => 'Pinjaman', 'label' => 'Kebijakan Pinjaman', 'route' => 'admin.kebijakan.index', 'pattern' => 'admin.kebijakan*'],
 
         ['group' => 'Sistem', 'label' => 'Akun Operator', 'route' => 'admin.operator.index', 'pattern' => 'admin.operator.*'],
         ['group' => 'Sistem', 'label' => 'Pengumuman', 'route' => 'admin.pengumuman.index', 'pattern' => 'admin.pengumuman.*'],

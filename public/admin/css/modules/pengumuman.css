@@ -1,0 +1,20 @@
+.png-page {
+    --png-surface: #FFFFFF; --png-soft: #F8F9FD; --png-border: #E5E7F2; --png-text: #0F1535; --png-muted: #646B8A;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--png-text); display: flex; flex-direction: column; gap: 18px;
+}
+html[data-theme="dark"] .png-page { --png-surface: #111633; --png-soft: #171E44; --png-border: #252C56; --png-text: #F4F6FF; --png-muted: #9BA3CE; }
+.png-hero { background: linear-gradient(120deg, #311042 0%, #92400E 55%, #4338CA 100%); color: #fff; border-radius: 22px; padding: 26px 30px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.png-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.png-card { background: var(--png-surface); border: 1px solid var(--png-border); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; transition: transform .16s ease, border-color .16s ease; }
+.png-card:hover { transform: translateY(-2px); border-color: #D97706; }
+.png-card.is-pinned { border-left: 5px solid #D97706; }
+.png-tag { display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(217,119,6,.14); color: #B45309; }
+.png-btn { min-height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--png-border); background: var(--png-surface); color: var(--png-text); font-weight: 700; font-size: 12px; cursor: pointer; }
+.png-btn--amber { background: #D97706; border-color: #D97706; color: #fff; }
+.png-backdrop { position: fixed; inset: 0; z-index: 1400; background: rgba(11,16,48,.66); display: none; align-items: center; justify-content: center; padding: 16px; }
+.png-backdrop.is-open { display: flex; }
+.png-modal { width: 100%; max-width: 490px; background: var(--png-surface, #fff); color: var(--png-text, #0F1535); border: 1px solid var(--png-border); border-radius: 20px; padding: 22px; }
+html[data-theme="dark"] .png-modal { background: #111633; color: #F4F6FF; }
+.png-input, .png-textarea { width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--png-border); background: var(--png-surface); color: var(--png-text); font-family: inherit; }
+.png-toast-wrap { position: fixed; top: 20px; right: 20px; z-index: 1700; display: flex; flex-direction: column; gap: 8px; }
+.png-toast { background: #0B1030; color: #fff; padding: 11px 15px; border-radius: 12px; font-size: 13px; font-weight: 600; }

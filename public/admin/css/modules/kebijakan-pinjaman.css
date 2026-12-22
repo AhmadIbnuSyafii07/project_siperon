@@ -1,0 +1,93 @@
+/* SiPeron — Modul Kebijakan Pinjaman */
+.kbj-page {
+    --kbj-surface: #FFFFFF;
+    --kbj-surface-soft: #F8F9FD;
+    --kbj-border: #E5E7F2;
+    --kbj-text: #0F1535;
+    --kbj-muted: #646B8A;
+    --kbj-accent: #3730A3;
+    --kbj-accent-soft: #EEF0FF;
+
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--kbj-text);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+html[data-theme="dark"] .kbj-page {
+    --kbj-surface: #111633;
+    --kbj-surface-soft: #171E44;
+    --kbj-border: #252C56;
+    --kbj-text: #F4F6FF;
+    --kbj-muted: #9BA3CE;
+    --kbj-accent-soft: rgba(91, 70, 232, 0.22);
+}
+
+.kbj-hero {
+    background: linear-gradient(115deg, #0F172A 0%, #3730A3 58%, #0F766E 100%);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 26px 32px;
+}
+
+.kbj-hero__title { margin: 8px 0 6px; font-size: 28px; font-weight: 800; }
+.kbj-hero__desc { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.86); }
+
+.kbj-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+
+.kbj-card {
+    background: var(--kbj-surface);
+    border: 1px solid var(--kbj-border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(15, 21, 53, 0.06);
+}
+
+.kbj-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.kbj-field label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--kbj-muted); }
+
+.kbj-input {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--kbj-border);
+    background: var(--kbj-surface);
+    color: var(--kbj-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.kbj-sim-box {
+    background: var(--kbj-surface-soft);
+    border: 1px solid var(--kbj-border);
+    border-radius: 15px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kbj-sim-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.kbj-sim-row strong { font-size: 15px; color: var(--kbj-accent); }
+
+.kbj-btn {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.kbj-btn--primary { background: #5B46E8; color: #FFFFFF; }
+.kbj-btn--outline { background: var(--kbj-surface); color: var(--kbj-text); border-color: var(--kbj-border); }
+
+.kbj-toast-wrap { position: fixed; top: 20px; right: 20px; z-index: 1650; display: flex; flex-direction: column; gap: 8px; }
+.kbj-toast { background: #0B1030; color: #FFFFFF; padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+
+@media (max-width: 1024px) { .kbj-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .kbj-fields { grid-template-columns: 1fr; } }

@@ -1,0 +1,13 @@
+.log-page {
+    --log-surface: #FFFFFF; --log-border: #E5E7F2; --log-text: #0F1535; --log-muted: #646B8A;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--log-text); display: flex; flex-direction: column; gap: 18px;
+}
+html[data-theme="dark"] .log-page { --log-surface: #111633; --log-border: #252C56; --log-text: #F4F6FF; --log-muted: #9BA3CE; }
+.log-hero { background: linear-gradient(120deg, #082F49 0%, #0369A1 55%, #1E1B4B 100%); color: #fff; border-radius: 22px; padding: 26px 30px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.log-card { background: var(--log-surface); border: 1px solid var(--log-border); border-radius: 18px; padding: 20px; }
+.log-timeline { position: relative; padding-left: 24px; border-left: 2px solid var(--log-border); display: flex; flex-direction: column; gap: 14px; }
+.log-item { position: relative; background: var(--log-surface); border: 1px solid var(--log-border); border-radius: 14px; padding: 14px 16px; }
+.log-item::before { content: ''; position: absolute; left: -31px; top: 18px; width: 12px; height: 12px; border-radius: 999px; background: #0284C7; box-shadow: 0 0 0 4px rgba(2,132,199,.18); }
+.log-btn { min-height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--log-border); background: var(--log-surface); color: var(--log-text); font-weight: 700; font-size: 12px; cursor: pointer; }
+.log-toast-wrap { position: fixed; top: 20px; right: 20px; z-index: 1700; }
+.log-toast { background: #0B1030; color: #fff; padding: 11px 15px; border-radius: 12px; font-size: 13px; font-weight: 600; }
