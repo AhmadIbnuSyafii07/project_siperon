@@ -35,7 +35,8 @@ class AuthController extends Controller
 
         return match ($user->role) {
             'admin' => redirect()->route('admin.dashboard'),
-            default => redirect('/'),
+            'operator' => redirect()->route('operator.dashboard'),
+            default => redirect()->route('login'),
         };
     }
 

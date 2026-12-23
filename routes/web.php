@@ -2,16 +2,17 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HargaTbsController;
-use App\Http\Controllers\Admin\LaporanController;
-use App\Http\Controllers\Admin\PetaniController;
-use App\Http\Controllers\Admin\PinjamanController;
 use App\Http\Controllers\Admin\KebijakanPinjamanController;
-use App\Http\Controllers\Admin\VerifikasiPetaniController;
+use App\Http\Controllers\Admin\KonfigurasiSistemController;
+use App\Http\Controllers\Admin\LaporanController;
+use App\Http\Controllers\Admin\LogAktivitasController;
 use App\Http\Controllers\Admin\OperatorController;
 use App\Http\Controllers\Admin\PengumumanController;
-use App\Http\Controllers\Admin\LogAktivitasController;
-use App\Http\Controllers\Admin\KonfigurasiSistemController;
+use App\Http\Controllers\Admin\PetaniController;
+use App\Http\Controllers\Admin\PinjamanController;
+use App\Http\Controllers\Admin\VerifikasiPetaniController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Operator\DashboardController as OperatorDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -30,7 +31,8 @@ Route::get('/', function () {
 
     return match (auth()->user()->role) {
         'admin' => redirect()->route('admin.dashboard'),
-        default => redirect()->route('admin.dashboard'),
+        'operator' => redirect()->route('operator.dashboard'),
+        default => redirect()->route('login'),
     };
 })->name('home');
 
@@ -52,14 +54,20 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/laporan/export', [LaporanController::class, 'export'])->name('laporan.export');
         Route::get('/laporan/cetak', [LaporanController::class, 'print'])->name('laporan.print');
 
-        // Rute modul lain diarahkan dulu ke DashboardController agar $summary selalu ada
+        // Modul lainnya
         Route::get('/petani', [PetaniController::class, 'index'])->name('petani.index');
         Route::get('/verifikasi-petani', [VerifikasiPetaniController::class, 'index'])->name('verifikasi-petani.index');
-        Route::get('/operator', [DashboardController::class, 'index'])->name('operator.index');
         Route::get('/pinjaman', [PinjamanController::class, 'index'])->name('pinjaman.index');
         Route::get('/kebijakan-pinjaman', [KebijakanPinjamanController::class, 'index'])->name('kebijakan.index');
         Route::get('/operator', [OperatorController::class, 'index'])->name('operator.index');
         Route::get('/pengumuman', [PengumumanController::class, 'index'])->name('pengumuman.index');
         Route::get('/log', [LogAktivitasController::class, 'index'])->name('log.index');
         Route::get('/konfigurasi', [KonfigurasiSistemController::class, 'index'])->name('konfigurasi.index');
+    });
+
+Route::middleware(['auth', 'role:operator'])
+    ->prefix('operator')
+    ->name('operator.')
+    ->group(function () {
+        Route::get('/dashboard', [OperatorDashboardController::class, 'index'])->name('dashboard');
     });
