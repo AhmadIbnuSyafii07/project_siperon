@@ -61,8 +61,8 @@
             <aside class="op-sidebar" id="opSidebar">
                 <nav class="op-nav" aria-label="Menu Operator">
                     <a href="{{ route('operator.dashboard') }}" class="op-nav__item is-active">Dashboard</a>
-                    <button type="button" class="op-nav__item" data-soon-toast="Antrean Booking belum diaktifkan.">Antrean Booking</button>
-                    <button type="button" class="op-nav__item" data-open-modal="create">Penimbangan TBS</button>
+                    <a href="{{ route('operator.antrean.index') }}" class="op-nav__item {{ request()->routeIs('operator.antrean.*') ? 'is-active' : '' }}">Antrean Booking</a>
+                    <a href="{{ route('operator.penimbangan.index') }}" class="op-nav__item {{ request()->routeIs('operator.penimbangan.*') ? 'is-active' : '' }}">Penimbangan TBS</a>
                     <button type="button" class="op-nav__item" data-soon-toast="Sortasi & Grading belum diaktifkan.">Sortasi &amp; Grading</button>
                     <button type="button" class="op-nav__item" data-soon-toast="Pembayaran TBS belum diaktifkan.">Pembayaran TBS</button>
                     <button type="button" class="op-nav__item" data-soon-toast="Pencairan Pinjaman belum diaktifkan.">Pencairan Pinjaman</button>

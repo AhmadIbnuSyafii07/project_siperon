@@ -69,5 +69,11 @@ Route::middleware(['auth', 'role:operator'])
     ->prefix('operator')
     ->name('operator.')
     ->group(function () {
-        Route::get('/dashboard', [OperatorDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/dashboard', [\App\Http\Controllers\Operator\DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/antrean-booking', [\App\Http\Controllers\Operator\AntreanBookingController::class, 'index'])->name('antrean.index');
+        Route::patch('/antrean-booking/{tiket}/status', [\App\Http\Controllers\Operator\AntreanBookingController::class, 'updateStatus'])->name('antrean.status');
+        Route::get('/penimbangan-tbs', [\App\Http\Controllers\Operator\PenimbanganTbsController::class, 'index'])->name('penimbangan.index');
+        Route::post('/penimbangan-tbs', [\App\Http\Controllers\Operator\PenimbanganTbsController::class, 'store'])->name('penimbangan.store');
+        Route::put('/penimbangan-tbs/{tiket}', [\App\Http\Controllers\Operator\PenimbanganTbsController::class, 'update'])->name('penimbangan.update');
+        Route::delete('/penimbangan-tbs/{tiket}', [\App\Http\Controllers\Operator\PenimbanganTbsController::class, 'destroy'])->name('penimbangan.destroy');
     });
