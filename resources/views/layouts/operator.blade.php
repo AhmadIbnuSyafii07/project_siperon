@@ -63,10 +63,10 @@
                     <a href="{{ route('operator.dashboard') }}" class="op-nav__item is-active">Dashboard</a>
                     <a href="{{ route('operator.antrean.index') }}" class="op-nav__item {{ request()->routeIs('operator.antrean.*') ? 'is-active' : '' }}">Antrean Booking</a>
                     <a href="{{ route('operator.penimbangan.index') }}" class="op-nav__item {{ request()->routeIs('operator.penimbangan.*') ? 'is-active' : '' }}">Penimbangan TBS</a>
-                    <button type="button" class="op-nav__item" data-soon-toast="Sortasi & Grading belum diaktifkan.">Sortasi &amp; Grading</button>
-                    <button type="button" class="op-nav__item" data-soon-toast="Pembayaran TBS belum diaktifkan.">Pembayaran TBS</button>
-                    <button type="button" class="op-nav__item" data-soon-toast="Pencairan Pinjaman belum diaktifkan.">Pencairan Pinjaman</button>
-                    <button type="button" class="op-nav__item" data-soon-toast="Cicilan Manual belum diaktifkan.">Cicilan Manual</button>
+                    <a href="{{ route('operator.sortasi.index') }}" class="op-nav__item {{ request()->routeIs('operator.sortasi.*') ? 'is-active' : '' }}">Sortasi &amp; Grading</a>
+                    <a href="{{ route('operator.pembayaran.index') }}" class="op-nav__item {{ request()->routeIs('operator.pembayaran.*') ? 'is-active' : '' }}">Pembayaran TBS</a>
+                    <a href="{{ route('operator.pinjaman.index') }}" class="op-nav__item {{ request()->routeIs('operator.pinjaman.*') ? 'is-active' : '' }}">Pencairan Pinjaman</a>
+                    <a href="{{ route('operator.cicilan.index') }}" class="op-nav__item {{ request()->routeIs('operator.cicilan.*') ? 'is-active' : '' }}">Cicilan Manual</a>
                     <button type="button" class="op-nav__item" data-soon-toast="Data Petani belum diaktifkan.">Data Petani</button>
                     <button type="button" class="op-nav__item" data-soon-toast="Riwayat Transaksi belum diaktifkan.">Riwayat Transaksi</button>
                     <button type="button" class="op-nav__item" data-soon-toast="Laporan Harian belum diaktifkan.">Laporan Harian</button>

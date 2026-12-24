@@ -76,4 +76,17 @@ Route::middleware(['auth', 'role:operator'])
         Route::post('/penimbangan-tbs', [\App\Http\Controllers\Operator\PenimbanganTbsController::class, 'store'])->name('penimbangan.store');
         Route::put('/penimbangan-tbs/{tiket}', [\App\Http\Controllers\Operator\PenimbanganTbsController::class, 'update'])->name('penimbangan.update');
         Route::delete('/penimbangan-tbs/{tiket}', [\App\Http\Controllers\Operator\PenimbanganTbsController::class, 'destroy'])->name('penimbangan.destroy');
+
+        Route::get('/sortasi-grading', [\App\Http\Controllers\Operator\SortasiGradingController::class, 'index'])->name('sortasi.index');
+        Route::post('/sortasi-grading', [\App\Http\Controllers\Operator\SortasiGradingController::class, 'store'])->name('sortasi.store');
+        Route::patch('/sortasi-grading/{tiket}', [\App\Http\Controllers\Operator\SortasiGradingController::class, 'update'])->name('sortasi.update');
+
+        Route::get('/pembayaran-tbs', [\App\Http\Controllers\Operator\PembayaranTbsController::class, 'index'])->name('pembayaran.index');
+        Route::post('/pembayaran-tbs/{tiket}/bayar', [\App\Http\Controllers\Operator\PembayaranTbsController::class, 'pay'])->name('pembayaran.pay');
+
+        Route::get('/pencairan-pinjaman', [\App\Http\Controllers\Operator\PencairanPinjamanController::class, 'index'])->name('pinjaman.index');
+Route::post('/pencairan-pinjaman/{kode}/cairkan', [\App\Http\Controllers\Operator\PencairanPinjamanController::class, 'disburse'])->name('pinjaman.disburse');
+
+Route::get('/cicilan-manual', [\App\Http\Controllers\Operator\CicilanManualController::class, 'index'])->name('cicilan.index');
+Route::post('/cicilan-manual', [\App\Http\Controllers\Operator\CicilanManualController::class, 'store'])->name('cicilan.store');
     });
