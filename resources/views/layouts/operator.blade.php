@@ -67,9 +67,9 @@
                     <a href="{{ route('operator.pembayaran.index') }}" class="op-nav__item {{ request()->routeIs('operator.pembayaran.*') ? 'is-active' : '' }}">Pembayaran TBS</a>
                     <a href="{{ route('operator.pinjaman.index') }}" class="op-nav__item {{ request()->routeIs('operator.pinjaman.*') ? 'is-active' : '' }}">Pencairan Pinjaman</a>
                     <a href="{{ route('operator.cicilan.index') }}" class="op-nav__item {{ request()->routeIs('operator.cicilan.*') ? 'is-active' : '' }}">Cicilan Manual</a>
-                    <button type="button" class="op-nav__item" data-soon-toast="Data Petani belum diaktifkan.">Data Petani</button>
-                    <button type="button" class="op-nav__item" data-soon-toast="Riwayat Transaksi belum diaktifkan.">Riwayat Transaksi</button>
-                    <button type="button" class="op-nav__item" data-soon-toast="Laporan Harian belum diaktifkan.">Laporan Harian</button>
+                    <a href="{{ route('operator.petani.index') }}" class="op-nav__item {{ request()->routeIs('operator.petani.*') ? 'is-active' : '' }}">Data Petani</a>
+                    <a href="{{ route('operator.riwayat.index') }}" class="op-nav__item {{ request()->routeIs('operator.riwayat.*') ? 'is-active' : '' }}">Riwayat Transaksi</a>
+                    <a href="{{ route('operator.laporan.index') }}" class="op-nav__item {{ request()->routeIs('operator.laporan.*') ? 'is-active' : '' }}">Laporan Harian</a>
                 </nav>
 
                 <div class="op-price-card">

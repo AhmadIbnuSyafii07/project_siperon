@@ -85,8 +85,17 @@ Route::middleware(['auth', 'role:operator'])
         Route::post('/pembayaran-tbs/{tiket}/bayar', [\App\Http\Controllers\Operator\PembayaranTbsController::class, 'pay'])->name('pembayaran.pay');
 
         Route::get('/pencairan-pinjaman', [\App\Http\Controllers\Operator\PencairanPinjamanController::class, 'index'])->name('pinjaman.index');
-Route::post('/pencairan-pinjaman/{kode}/cairkan', [\App\Http\Controllers\Operator\PencairanPinjamanController::class, 'disburse'])->name('pinjaman.disburse');
+        Route::post('/pencairan-pinjaman/{kode}/cairkan', [\App\Http\Controllers\Operator\PencairanPinjamanController::class, 'disburse'])->name('pinjaman.disburse');
 
-Route::get('/cicilan-manual', [\App\Http\Controllers\Operator\CicilanManualController::class, 'index'])->name('cicilan.index');
-Route::post('/cicilan-manual', [\App\Http\Controllers\Operator\CicilanManualController::class, 'store'])->name('cicilan.store');
+        Route::get('/cicilan-manual', [\App\Http\Controllers\Operator\CicilanManualController::class, 'index'])->name('cicilan.index');
+        Route::post('/cicilan-manual', [\App\Http\Controllers\Operator\CicilanManualController::class, 'store'])->name('cicilan.store');
+
+        Route::get('/data-petani', [\App\Http\Controllers\Operator\DataPetaniController::class, 'index'])->name('petani.index');
+        Route::post('/data-petani', [\App\Http\Controllers\Operator\DataPetaniController::class, 'store'])->name('petani.store');
+        Route::put('/data-petani/{kode}', [\App\Http\Controllers\Operator\DataPetaniController::class, 'update'])->name('petani.update');
+
+        Route::get('/riwayat-transaksi', [\App\Http\Controllers\Operator\RiwayatTransaksiController::class, 'index'])->name('riwayat.index');
+
+        Route::get('/laporan-harian', [\App\Http\Controllers\Operator\LaporanHarianController::class, 'index'])->name('laporan.index');
+        Route::get('/laporan-harian/export', [\App\Http\Controllers\Operator\LaporanHarianController::class, 'exportCsv'])->name('laporan.export');
     });
