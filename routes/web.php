@@ -12,7 +12,6 @@ use App\Http\Controllers\Admin\PetaniController;
 use App\Http\Controllers\Admin\PinjamanController;
 use App\Http\Controllers\Admin\VerifikasiPetaniController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\Operator\DashboardController as OperatorDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -32,15 +31,32 @@ Route::get('/', function () {
     return match (auth()->user()->role) {
         'admin' => redirect()->route('admin.dashboard'),
         'operator' => redirect()->route('operator.dashboard'),
+        'petani' => redirect()->route('petani.dashboard'),
         default => redirect()->route('login'),
     };
 })->name('home');
+
+Route::prefix('auth')->name('auth.')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+
+    Route::get('/petani', [AuthController::class, 'showPetaniAuth'])->name('petani');
+    Route::post('/petani/login', [AuthController::class, 'loginPetani'])->name('petani.login');
+    Route::post('/petani/register', [AuthController::class, 'registerPetani'])->name('petani.register');
+    Route::post('/petani/otp/verify', [AuthController::class, 'verifyPetaniOtp'])->name('petani.otp.verify');
+    Route::post('/petani/otp/resend', [AuthController::class, 'resendPetaniOtp'])->name('petani.otp.resend');
+    Route::post('/petani/forgot-password', [AuthController::class, 'forgotPetaniPassword'])->name('petani.password.forgot');
+});
 
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        Route::get('/verifikasi-petani', [VerifikasiPetaniController::class, 'index'])->name('verifikasi-petani.index');
+        Route::patch('/verifikasi-petani/{user}/setujui', [VerifikasiPetaniController::class, 'approve'])->name('verifikasi-petani.approve');
+        Route::patch('/verifikasi-petani/{user}/tolak', [VerifikasiPetaniController::class, 'reject'])->name('verifikasi-petani.reject');
 
         // Modul Harga TBS (CRUD aktif)
         Route::get('/harga-tbs', [HargaTbsController::class, 'index'])->name('harga-tbs.index');
@@ -56,7 +72,6 @@ Route::middleware(['auth', 'role:admin'])
 
         // Modul lainnya
         Route::get('/petani', [PetaniController::class, 'index'])->name('petani.index');
-        Route::get('/verifikasi-petani', [VerifikasiPetaniController::class, 'index'])->name('verifikasi-petani.index');
         Route::get('/pinjaman', [PinjamanController::class, 'index'])->name('pinjaman.index');
         Route::get('/kebijakan-pinjaman', [KebijakanPinjamanController::class, 'index'])->name('kebijakan.index');
         Route::get('/operator', [OperatorController::class, 'index'])->name('operator.index');
@@ -98,4 +113,30 @@ Route::middleware(['auth', 'role:operator'])
 
         Route::get('/laporan-harian', [\App\Http\Controllers\Operator\LaporanHarianController::class, 'index'])->name('laporan.index');
         Route::get('/laporan-harian/export', [\App\Http\Controllers\Operator\LaporanHarianController::class, 'exportCsv'])->name('laporan.export');
+    });
+
+Route::middleware(['auth', 'role:petani'])
+    ->prefix('petani')
+    ->name('petani.')
+    ->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\Petani\DashboardController::class, 'index'])
+            ->name('dashboard');
+
+        $comingSoon = fn (string $modul) => fn () => redirect()
+            ->route('petani.dashboard')
+            ->with('petani_notice', "Modul {$modul} belum diaktifkan pada tahap ini.");
+
+        Route::get('/kebun', $comingSoon('Kebun Saya'))->name('kebun.index');
+        Route::get('/harga-tbs', $comingSoon('Info Harga TBS'))->name('harga.index');
+        Route::get('/booking', $comingSoon('Booking Jual'))->name('booking.index');
+        Route::get('/riwayat', $comingSoon('Riwayat Penjualan'))->name('riwayat.index');
+
+        Route::get('/pinjaman/simulasi', $comingSoon('Simulasi Pinjaman'))->name('pinjaman.simulasi');
+        Route::get('/pinjaman/ajukan', $comingSoon('Ajukan Pinjaman'))->name('pinjaman.ajukan');
+        Route::get('/pinjaman/saya', $comingSoon('Pinjaman Saya'))->name('pinjaman.index');
+        Route::get('/pinjaman/cicilan', $comingSoon('Potongan & Cicilan'))->name('pinjaman.cicilan');
+
+        Route::get('/kabar/pengumuman', $comingSoon('Pengumuman'))->name('pengumuman.index');
+        Route::get('/kabar/notifikasi', $comingSoon('Notifikasi'))->name('notifikasi.index');
+        Route::get('/akun', $comingSoon('Akun Petani'))->name('akun.index');
     });

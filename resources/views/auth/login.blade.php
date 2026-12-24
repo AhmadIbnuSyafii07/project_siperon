@@ -1,31 +1,90 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login — SiPeron</title>
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
-<script src="{{ asset('js/admin.js') }}" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>Masuk SiPeron</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ asset('auth/css/petani-auth.css') }}">
+  <script src="{{ asset('auth/js/petani-auth.js') }}" defer></script>
 </head>
-<body class="admin-body">
-    <div class="auth-wrap">
-        <form method="POST" action="{{ route('login.submit') }}" class="auth-card">
-            @csrf
-            <h1 style="margin:0 0 6px;font-size:22px;">Masuk SiPeron</h1>
-            <p style="margin:0 0 16px;color:#64748b;font-size:13px;">Gunakan akun admin yang sudah di-seed.</p>
+<body>
+  <div class="scene-wrap" aria-hidden="true">
+    <canvas id="sceneCanvas"></canvas>
+    <div class="scene-overlay"></div>
+  </div>
 
-            @if ($errors->any())
-                <div style="color:#dc2626;font-size:13px;margin-bottom:12px;">{{ $errors->first() }}</div>
-            @endif
+  <main class="page">
+    <section class="hero">
+      <div class="brand">
+        <div class="brand__mark">S</div>
+        <div>
+          <div class="brand__name">SiPeron</div>
+          <div class="brand__sub">Sistem Informasi Peron Sawit</div>
+        </div>
+      </div>
 
-            <label style="font-size:13px;">Email</label>
-            <input type="email" name="email" value="{{ old('email') }}" class="auth-field" required>
+      <h1>Masuk SiPeron</h1>
 
-            <label style="font-size:13px;">Password</label>
-            <input type="password" name="password" class="auth-field" required>
+      <div class="info-panel">
+        <div class="price-banner">
+          <span class="price-banner__label">Akses internal</span>
+          <span class="price-banner__val">Admin &amp; Operator</span>
+        </div>
+        <div class="schedule">Gunakan akun yang sudah di-seed</div>
+      </div>
+    </section>
 
-            <button type="submit" class="btn btn-primary" style="width:100%;padding:10px;">Masuk</button>
+    <section class="card-stage">
+      <div class="auth-card" id="authCard">
+        <div class="card-head">
+          <h2>Masuk SiPeron</h2>
+          <p>Gunakan akun admin atau operator yang sudah di-seed.</p>
+        </div>
+
+        @if ($errors->any())
+          <div class="alert alert--err is-visible" role="alert">
+            {{ $errors->first() }}
+          </div>
+        @endif
+
+        <form class="panel is-active" method="POST" action="{{ route('login.submit') }}" novalidate>
+          @csrf
+
+          <div class="field @error('email') is-invalid @enderror">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="admin@siperon.local" autocomplete="username" required>
+            @error('email')
+              <span class="field__err">{{ $message }}</span>
+            @enderror
+          </div>
+
+          <div class="field @error('password') is-invalid @enderror">
+            <label for="password">Password</label>
+            <div class="pass-box">
+              <input type="password" id="password" name="password" placeholder="Minimal 6 karakter" autocomplete="current-password" required>
+              <button type="button" class="pass-toggle" id="toggleLoginPass">Lihat</button>
+            </div>
+            @error('password')
+              <span class="field__err">{{ $message }}</span>
+            @enderror
+          </div>
+
+          <div class="row-meta">
+            <label class="check-label">
+              <input type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
+              <span>Ingat perangkat ini</span>
+            </label>
+            <a class="link-btn" href="{{ route('auth.petani') }}">Portal petani</a>
+          </div>
+
+          <button type="submit" class="btn-primary">Masuk</button>
         </form>
-    </div>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

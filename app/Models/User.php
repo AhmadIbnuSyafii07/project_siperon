@@ -14,20 +14,22 @@ class User extends Authenticatable
         'name',
         'username',
         'email',
+        'phone',
         'password',
         'role',
         'status',
-    ];
-
-    protected $hidden = [
-        'password',
-        'remember_token',
+        'otp_verified_at',
+        'verified_by',
+        'verified_at',
+        'verification_note',
     ];
 
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
+            'otp_verified_at' => 'datetime',
+            'verified_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
